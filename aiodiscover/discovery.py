@@ -316,6 +316,10 @@ class DiscoverHosts:
         if (
             # If the Router IP is known
             (router_ip := net_data.router_ip)
+            # And the router is on the network being scanned; a default
+            # route from another table (policy routing) can name a gateway
+            # that is not reachable from the local address
+            and router_ip in net_data.network
             # And the router IP is not already a nameserver
             and router_ip not in net_data.nameservers
             # If there are no in-network nameservers

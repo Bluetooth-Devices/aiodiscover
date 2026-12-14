@@ -172,6 +172,26 @@ async def test_nameservers_includes_router_no_in_network_nameserver_no_arp(
 
 
 @pytest.mark.asyncio
+async def test_nameservers_excludes_router_outside_the_network(
+    discover_hosts: discovery.DiscoverHosts,
+) -> None:
+    """Verify a router outside the scanned network is not probed or added."""
+    net_data = SystemNetworkData(None, None)
+    net_data.router_ip = IPv4Address("192.168.0.1")
+    net_data.network = IPv4Network("10.0.0.5/32")
+    net_data.nameservers = [IPv4Address("172.0.0.3")]
+    with patch.object(
+        net_data,
+        "async_get_neighbours",
+        return_value={"192.168.0.1": "AA:BB:CC:DD:EE:FF"},
+    ) as get_neighbours:
+        assert await discover_hosts._async_get_nameservers(net_data) == [
+            IPv4Address("172.0.0.3"),
+        ]
+    get_neighbours.assert_not_called()
+
+
+@pytest.mark.asyncio
 async def test_async_query_for_ptrs_chunked() -> None:
     """Test async_query_for_ptrs chunkeds."""
     loop = asyncio.get_running_loop()
