@@ -1425,14 +1425,14 @@ windows-terminal = ["colorama (>=0.4.6)"]
 
 [[package]]
 name = "pyroute2"
-version = "0.9.7"
+version = "0.9.8"
 description = "Python Netlink library"
 optional = false
 python-versions = ">=3.9"
 groups = ["main"]
 files = [
-    {file = "pyroute2-0.9.7-py3-none-any.whl", hash = "sha256:01a2a3afe565a6acb0a0d5d8ac86c9682b6564407e3d9589070191ae94b737e8"},
-    {file = "pyroute2-0.9.7.tar.gz", hash = "sha256:a678b098478c46ec51d6bf9a03c3cd2ac0172dffa590e9e8c1eeab633d0c17c6"},
+    {file = "pyroute2-0.9.8-py3-none-any.whl", hash = "sha256:4da73bd27ac317f482571fb5a88efd7ce8d7b5a823b0c7d405147d8d3d347458"},
+    {file = "pyroute2-0.9.8.tar.gz", hash = "sha256:ceaf4a5920a9fa8052195a714013c5920ba7644c43c99c5be665891837c8ce2c"},
 ]
 
 [package.dependencies]
@@ -2193,4 +2193,4 @@ files = [
 [metadata]
 lock-version = "2.1"
 python-versions = ">=3.10,<4.0"
-content-hash = "234cf9b92aa35a1a9a428683b54b011b794462159ad8a9688a65d56c332724a2"
+content-hash = "ca3abdf506e27b1182652b1dbe49eb1362f40eeb61c0ed2a80fae678579862e9"
