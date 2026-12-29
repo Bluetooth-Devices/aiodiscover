@@ -58,22 +58,16 @@ async def test_async_query_for_ptrs_no_query_deprecation() -> None:
         callback(native, None)
 
     channel.query.side_effect = answer
+    # Stub the transport so the real aiodns entry point can emit deprecations.
     with patch.object(
         aiodns.DNSResolver, "_make_channel", return_value=(False, channel)
     ):
         async with aiodns.DNSResolver() as resolver:
-            with warnings.catch_warnings(record=True) as recorded:
-                warnings.simplefilter("always", DeprecationWarning)
+            with warnings.catch_warnings():
+                warnings.simplefilter("error", DeprecationWarning)
                 result = await discovery.async_query_for_ptrs(
                     resolver, [IPv4Address("192.168.107.2")]
                 )
-            assert not [
-                item
-                for item in recorded
-                if issubclass(item.category, DeprecationWarning)
-                and str(item.message)
-                == "query() is deprecated, use query_dns() instead"
-            ]
             assert isinstance(result[0], aiodns.AresQueryPTRResult)
             assert result[0].name == "router.example.com"
             assert result[0].ttl == 123
